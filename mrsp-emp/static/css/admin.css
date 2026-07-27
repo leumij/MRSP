@@ -1,0 +1,111 @@
+/* ==========================================================================
+   MRSP-EMP — Admin / Organizer screens
+   --------------------------------------------------------------------------
+   Loaded only on admin pages, via the `head_extra` block in base.html.
+   Design tokens (--primary, --space-*, --radius, ...) come from main.css,
+   which always loads first. Nothing here redefines a token.
+   ========================================================================== */
+
+/* 1. PAGE HEAD =========================================================== */
+.admin-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+}
+.admin-head__title { font-size: 30px; margin: 0 0 var(--space-2); }
+.admin-head p { margin: 0; }
+
+/* 2. OVERVIEW CARDS ====================================================== */
+.stat-grid {
+  display: grid;
+  /* Collapses 4 → 2 → 1 columns on narrower screens without media queries. */
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-4);
+}
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-5);
+}
+.stat-card__label { font-size: 13px; color: var(--muted); font-weight: 600; }
+.stat-card__value {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--primary);
+}
+.stat-card__value--warning { color: var(--warning); }
+.stat-card__value--accent  { color: #8a6d12; } /* readable gold — see 1.1 contrast note */
+
+/* 3. EVENT LIST ========================================================== */
+.admin-event-list { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.admin-event {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  overflow: hidden;
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  color: inherit;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.admin-event:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+}
+
+/* Thin colored spine echoing the event's accent, like the card covers. */
+.admin-event__accent {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 4px;
+}
+
+.admin-event__main { flex: 1; min-width: 200px; }
+.admin-event__title { font-size: 16px; margin: 0 0 4px; color: var(--ink); }
+
+.admin-event__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* 4. STATUS TAGS ========================================================= */
+/* Extends .tag from main.css — one per `status` in mock_data.ORGANIZER_EVENTS. */
+.tag-draft     { background: rgba(120, 113, 108, 0.14); color: var(--muted); }
+.tag-published { background: rgba(22, 163, 74, 0.12);   color: var(--success); }
+.tag-ongoing   { background: rgba(122, 12, 42, 0.10);   color: var(--primary); }
+.tag-completed { background: rgba(109, 93, 211, 0.14);  color: var(--invite); }
+
+/* 5. EMPTY STATE ========================================================= */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  padding: var(--space-8) var(--space-5);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+.empty-state__art { font-size: 44px; line-height: 1; }
+.empty-state h3 { margin: 0; }
+.empty-state p  { margin: 0; max-width: 380px; }

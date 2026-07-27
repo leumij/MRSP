@@ -1,0 +1,55 @@
+{# --------------------------------------------------------------------------
+   TODO Flash toasts + Activity Log drawer.
+   Included once globally in base.html. Driven entirely by the Alpine "todo"
+   store in static/js/main.js. Every placeholder action shows a toast here and
+   accumulates in the log so backend wiring can be reviewed as a checklist.
+   -------------------------------------------------------------------------- #}
+
+{# Transient toasts (top-right) #}
+<div class="todo-flash-stack">
+  <template x-for="t in $store.todo.toasts" :key="t.id">
+    <div class="todo-flash"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100">
+      <div>🔧 <span class="todo-flash__action">TODO → </span><span x-text="t.action"></span></div>
+      <div class="todo-flash__route" x-show="t.route" x-text="t.route"></div>
+      <div x-show="t.payload" x-text="'payload: ' + t.payload"></div>
+    </div>
+  </template>
+</div>
+
+{# Persistent Activity Log drawer (bottom-right) #}
+<button class="todo-log-toggle" @click="$store.todo.toggleLog()">
+  🔧 TODO Log
+  <span class="todo-log-badge" x-text="$store.todo.entries.length"></span>
+</button>
+
+<div class="todo-log" x-show="$store.todo.logOpen" x-cloak
+     x-transition:enter="transition ease-out duration-200"
+     x-transition:enter-start="opacity-0"
+     x-transition:enter-end="opacity-100">
+  <div class="todo-log__head">
+    <span>🔧 TODO Activity Log — backend wiring checklist</span>
+    <button class="todo-log__close" @click="$store.todo.toggleLog()">✕</button>
+  </div>
+
+  <template x-if="$store.todo.entries.length === 0">
+    <div class="todo-log__empty">
+      No placeholder actions fired yet. Try signing in or submitting a form —
+      each real action that needs a backend will be logged here.
+    </div>
+  </template>
+
+  <template x-for="e in $store.todo.entries" :key="e.id">
+    <div class="todo-log__item">
+      <div><span class="todo-flash__action" x-text="e.action"></span></div>
+      <div class="todo-flash__route" x-show="e.route" x-text="e.route"></div>
+      <div x-show="e.payload" x-text="'payload: ' + e.payload"></div>
+      <div class="todo-log__time" x-text="e.time"></div>
+    </div>
+  </template>
+</div>
+
+{# Hide Alpine-templated bits until Alpine is ready (prevents flash of raw markup) #}
+<style>[x-cloak] { display: none !important; }</style>

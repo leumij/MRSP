@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — {{ site_short }}{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="/static/css/admin.css" />
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+
+    {# ---------------- PAGE HEAD ---------------- #}
+    <div class="admin-head">
+      <div>
+        <span class="hero__eyebrow">Organizer</span>
+        <h1 class="admin-head__title">Welcome back, {{ organizer.name }}</h1>
+        <p class="muted">Here's how your events are doing across {{ campus }}.</p>
+      </div>
+      {# Pure navigation to the Phase 3.2 wizard → no TODO flash. #}
+      <a href="/admin/events/create" class="btn btn-primary btn-lg">+ Create Event</a>
+    </div>
+
+    {# ---------------- OVERVIEW CARDS ---------------- #}
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-card__label">Upcoming events you're hosting</span>
+        <span class="stat-card__value">{{ stats.upcoming }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Total registrants</span>
+        <span class="stat-card__value">{{ stats.registrants }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Pending approvals</span>
+        <span class="stat-card__value stat-card__value--warning">{{ stats.pending }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Certificates to release</span>
+        <span class="stat-card__value stat-card__value--accent">{{ stats.certificates }}</span>
+      </div>
+    </div>
+
+    {# ---------------- ORGANIZER'S EVENTS ---------------- #}
+    <div class="section-head" style="margin-top: var(--space-7);">
+      <h2>Your events</h2>
+      <span class="muted">{{ events | length }} total</span>
+    </div>
+
+    {% if events %}
+    <div class="admin-event-list">
+      {% for event in events %}
+      <a href="/admin/events/{{ event.id }}" class="admin-event">
+
+        <span class="admin-event__accent" style="background: {{ event.accent }};"></span>
+
+        <div class="admin-event__main">
+          <h3 class="admin-event__title">{{ event.title }}</h3>
+          <div class="event-card__meta">
+            🗓 {{ event.date_label }} · {{ event.category_label }}
+          </div>
+        </div>
+
+        <div class="admin-event__meta">
+          <span class="event-card__meta">👥 {{ event.registrants }} registered</span>
+          {% if event.pending %}
+          <span class="tag tag-approval">{{ event.pending }} pending</span>
+          {% endif %}
+        </div>
+
+        <span class="tag tag-{{ event.status }}">{{ status_labels[event.status] }}</span>
+
+      </a>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    {# Empty state — Global Rule 5. #}
+    <div class="empty-state">
+      <div class="empty-state__art">🗓️</div>
+      <h3>No events yet</h3>
+      <p class="muted">Your events will show up here once you create your first one.</p>
+      <a href="/admin/events/create" class="btn btn-primary">+ Create Event</a>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}

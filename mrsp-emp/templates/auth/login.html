@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Sign In — {{ site_short }}{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="aura"></div>
+
+  {# loginForm() lives in static/js/main.js. #}
+  <div class="auth-card card" x-data="loginForm()">
+    <h1>Welcome back</h1>
+    <p class="subtitle">Sign in to register for events and view your certificates.</p>
+
+    <form @submit.prevent="formValid && submitForm()">
+      <div class="field">
+        <label for="email">MRSP or personal email</label>
+        <input class="input" type="email" id="email" name="email" x-model="email"
+               placeholder="you@pup.edu.ph" required />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <a href="/forgot-password" class="form-inline-link">Forgot password?</a>
+        <input class="input" type="password" id="password" name="password" x-model="password"
+               placeholder="••••••••" required />
+      </div>
+
+      <div class="field-error" x-show="serverError" x-text="serverError"></div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg"
+              :disabled="!formValid || submitting">
+        <span x-text="submitting ? 'Signing in…' : 'Sign In'"></span>
+      </button>
+    </form>
+
+    <p class="auth-alt">
+      New to {{ site_short }}? <a href="/signup">Create an account</a>
+    </p>
+
+  </div>
+</div>
+{% endblock %}

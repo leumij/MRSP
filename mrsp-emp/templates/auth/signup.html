@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Create Account — {{ site_short }}{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="aura"></div>
+
+  {# signupForm() lives in static/js/main.js — holds all client-side validation. #}
+  <div class="auth-card card" x-data="signupForm()">
+    <h1>Create your account</h1>
+    <p class="subtitle">Join {{ site_name }} to register for events and collect certificates.</p>
+
+    <form @submit.prevent="formValid && submitForm()">
+
+      <div class="field">
+        <label for="fullName">Full name</label>
+        <input class="input" type="text" id="fullName" x-model="fullName"
+               @blur="touch('fullName')"
+               :class="touched.fullName && fullName.trim().length <= 1 && 'is-invalid'"
+               placeholder="Juan Dela Cruz" />
+        <div class="field-error" x-show="touched.fullName && fullName.trim().length <= 1">
+          Please enter your full name.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email <span class="optional">(MRSP or personal)</span></label>
+        <input class="input" type="email" id="email" x-model="email"
+               @blur="touch('email')"
+               :class="touched.email && !emailValid && 'is-invalid'"
+               placeholder="you@pup.edu.ph" />
+        <div class="field-error" x-show="touched.email && !emailValid">
+          Enter a valid email address.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="studentNo">Student / Employee No. <span class="optional">(optional)</span></label>
+        <input class="input" type="text" id="studentNo" x-model="institutionId"
+               placeholder="2026-00000-MN-0" />
+      </div>
+
+      <div class="field">
+        <label for="college">College / Campus</label>
+        <select class="input" id="college" x-model="college" @blur="touch('college')"
+                :class="touched.college && college === '' && 'is-invalid'">
+          <option value="" disabled selected>Select your college…</option>
+          {% for c in colleges %}
+          <option value="{{ c }}">{{ c }}</option>
+          {% endfor %}
+        </select>
+        <div class="field-error" x-show="touched.college && college === ''">
+          Please select your college or campus.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input class="input" type="password" id="password" x-model="password"
+               @blur="touch('password')"
+               :class="touched.password && !passwordValid && 'is-invalid'"
+               placeholder="At least 8 characters" />
+        <div class="field-error" x-show="touched.password && !passwordValid">
+          Password must be at least 8 characters.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <input class="input" type="password" id="confirm" x-model="confirm"
+               @blur="touch('confirm')"
+               :class="touched.confirm && !confirmValid && 'is-invalid'"
+               placeholder="Re-enter your password" />
+        <div class="field-error" x-show="touched.confirm && !confirmValid">
+          Passwords do not match.
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="checkbox-row">
+          <input type="checkbox" x-model="terms" />
+          <span>I agree to the Terms of Use and Data Privacy Policy.</span>
+        </label>
+      </div>
+
+      <div class="field-error" x-show="serverError" x-text="serverError"></div>
+
+      {# Button stays disabled until every required field is valid. #}
+      <button type="submit" class="btn btn-primary btn-block btn-lg"
+              :disabled="!formValid || submitting">
+        <span x-text="submitting ? 'Creating account…' : 'Create Account'"></span>
+      </button>
+    </form>
+
+    <p class="auth-alt">
+      Already have an account? <a href="/login">Sign in</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

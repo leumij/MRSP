@@ -1,0 +1,26 @@
+
+
+{# Logged-out navbar. A logged-in variant comes in a later phase. #}
+<nav class="navbar">
+  <div class="container navbar__inner">
+
+    {# MRSP seal/wordmark — always top-left #}
+    <a href="/" class="brand">
+      <span class="brand__seal">
+        <img src="{{ url_for('static', path='images/Mechatronics-and-Robotics-Society-of-the-Philippines.png') }}" alt="MRSP">
+      </span>
+      <span class="brand__name">{{ site_short }}</span>
+      {# Mock campus indicator — real switch fires a TODO flash #}
+      <button type="button" class="campus-tag"
+              @click="$store.todo.flash('Switch campus', 'GET /api/campuses', '{ campus_id }')">
+        📍 {{ campus }} ▾
+      </button>
+    </a>
+
+    <div class="navbar__links">
+      <a href="/#discover" class="navbar__link">Explore Events</a>
+      <a href="/login" class="btn btn-primary">Sign In</a>
+    </div>
+
+  </div>
+</nav>

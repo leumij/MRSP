@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} — {{ site_short }}{% endblock %}
+
+{% block content %}
+<div class="placeholder">
+  <div>
+    <div class="placeholder__icon">🚧</div>
+    <h1>{{ page_title }}</h1>
+    <p class="muted" style="max-width: 44ch; margin: 0 auto;">
+      You landed here from the prototype role switcher. This screen gets built in
+      a later phase — for now it just confirms the sign-in routing works.
+    </p>
+    <div class="placeholder__phase">{{ phase }}</div>
+    <div style="margin-top: 24px;">
+      <a href="/" class="btn btn-outline">← Back to landing</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

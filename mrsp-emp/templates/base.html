@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', path='images/apple-touch-icon.png') }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', path='images/favicon-32x32.png') }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', path='images/favicon-16x16.png') }}">
+  <link rel="manifest" href="{{ url_for('static', path='images/site.webmanifest') }}">
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+
+  <link rel="stylesheet" href="/static/css/main.css" />
+  {# Pages that need extra CSS (e.g. the admin screens) add it here. #}
+  {% block head_extra %}{% endblock %}
+
+  <!-- Our behavior (registers the Alpine "todo" store) must load BEFORE Alpine. -->
+  <script defer src="/static/js/main.js"></script>
+  <!-- Alpine.js via CDN — no build step. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body x-data>
+  {% include "components/navbar.html" %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "components/footer.html" %}
+
+  <!-- Global TODO Flash toasts + Activity Log drawer (frontend prototype only) -->
+  {% include "components/todo_flash.html" %}
+</body>
+</html>

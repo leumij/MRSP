@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ site_short }} — Campus events, made memorable{% endblock %}
+
+{% block content %}
+
+{# ---------------- HERO ---------------- #}
+<section class="hero">
+  <div class="aura"></div>
+  <div class="container hero__inner">
+    <span class="hero__eyebrow">Mechatronics and Robotics Society of the Philippines</span>
+    <h1>Campus events, made&nbsp;memorable.</h1>
+    <p>
+      Discover seminars, org activities, sports, and culture nights across MRSP —
+      register in seconds and earn your certificate when it's done.
+    </p>
+    <div class="hero__ctas">
+      {# Pure navigation → no TODO flash #}
+      <a href="#discover" class="btn btn-primary btn-lg">Explore Events</a>
+      <a href="/login" class="btn btn-outline btn-lg">Sign In</a>
+    </div>
+  </div>
+</section>
+
+{# ---------------- DISCOVER STRIP ---------------- #}
+{# Category filtering is client-side only (Alpine) — highlighting a pill and
+   showing/hiding cards is pure UI, so it does NOT fire a TODO flash. #}
+<section class="section" id="discover" x-data="{ cat: 'all' }">
+  <div class="container">
+
+    <div class="section-head">
+      <h2>Discover upcoming events</h2>
+      <span class="muted">Browsing as a guest — sign in to register</span>
+    </div>
+
+    <div class="category-pills">
+      <button class="category-pill" :class="cat === 'all' && 'is-active'"
+              @click="cat = 'all'">All</button>
+      {% for c in categories %}
+      <button class="category-pill" :class="cat === '{{ c.slug }}' && 'is-active'"
+              @click="cat = '{{ c.slug }}'">{{ c.label }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="event-grid">
+      {% for event in events %}
+      <div x-show="cat === 'all' || cat === '{{ event.category }}'"
+           x-transition.opacity>
+        {% include "components/event_card.html" %}
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

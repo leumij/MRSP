@@ -1,0 +1,30 @@
+[project]
+name = "mrsp-event-platform"
+version = "0.1.0"
+description = "Event platform for the Mechatronics and Robotics Society of the Philippines (MRSP), built as part of the author's OJT requirements"
+authors = [
+    { name = "Carl", email = "carlsebastian.e.barcelona@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "bcrypt>=5.0.0",
+    "fastapi[standard]>=0.139.0",
+    "itsdangerous>=2.2.0",
+    "pillow>=12.3.0",
+    "pydantic>=2.13.4",
+    "pydantic-settings>=2.14.2",
+    "python-dotenv>=1.2.2",
+    "qrcode[pil]>=8.2",
+    "sqlalchemy>=2.0.51",
+    "uvicorn>=0.51.0",
+]
+
+[project.scripts]
+mrsp-event-platform = "mrsp_event_platform:main"
+
+[build-system]
+requires = ["uv_build>=0.11.8,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+package = false
